@@ -1,0 +1,53 @@
+{
+  "name": "chitraharsha-vigyan",
+  "version": "9.0.0",
+  "description": "Advanced AI Entrepreneurship Platform - Real-World Problem Solver",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "build": "echo 'Static build - no compilation needed'",
+    "test": "echo 'Tests will be added in future versions'",
+    "lint": "echo 'Linting configuration to be added'"
+  },
+  "keywords": [
+    "ai",
+    "entrepreneurship",
+    "3d-modeling",
+    "problem-solver",
+    "quantum-data",
+    "vpk-ventures",
+    "ideology-engine",
+    "india",
+    "commercial"
+  ],
+  "author": {
+    "name": "The ChitraHarsha VPK Ventures Pvt Ltd",
+    "email": "contact@vpkventures.com",
+    "url": "https://vpkventures.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/vpk-ventures/chitraharsha-vigyan#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vpk-ventures/chitraharsha-vigyan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vpk-ventures/chitraharsha-vigyan/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {},
+  "funding": {
+    "type": "commercial",
+    "url": "https://vpkventures.com/funding"
+  }
+}

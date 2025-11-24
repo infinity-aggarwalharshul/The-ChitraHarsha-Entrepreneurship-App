@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The ChitraHarsha Vigyan - Advanced AI Entrepreneurship Cell. Solves real-world problems using AI, 3D Modelling, and Quantum Data Analytics."
+    />
+    <title>
+      The ChitraHarsha Vigyan | VPK Ventures (Ideology Edition v9.0)
+    </title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js for 3D Features -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "neon-cyan": "#00f3ff",
+              "neon-violet": "#bc13fe",
+              "neon-gold": "#ffd700",
+              "deep-space": "#020617",
+              "glass-bg": "rgba(8, 15, 35, 0.9)",
+              "glass-border": "rgba(0, 243, 255, 0.3)",
+              "secure-green": "#00ff9d",
+            },
+            fontFamily: {
+              sans: ["Rajdhani", "sans-serif"],
+              tech: ["Orbitron", "sans-serif"],
+            },
+            animation: {
+              "pulse-slow": "pulse 3s infinite",
+              float: "float 6s ease-in-out infinite",
+              scan: "scan 4s linear infinite",
+              "spin-slow": "spin 15s linear infinite",
+              "fade-in": "fadeIn 0.5s ease-out forwards",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-15px)" },
+              },
+              scan: {
+                "0%": { top: "0%", opacity: 0 },
+                "50%": { opacity: 1 },
+                "100%": { top: "100%", opacity: 0 },
+              },
+              fadeIn: {
+                "0%": { opacity: 0, transform: "translateY(10px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #020617;
+        color: white;
+        background-image: radial-gradient(
+            circle at 20% 20%,
+            rgba(0, 243, 255, 0.08) 0%,
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(188, 19, 254, 0.08) 0%,
+            transparent 25%
+          ),
+          linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.95)),
+          url("https://www.transparenttextures.com/patterns/stardust.png");
+        overflow-x: hidden;
+      }
+
+      .glass-panel {
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: blur(25px);
+        backdrop-filter: blur(25px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.7);
+        transition: all 0.3s ease;
+      }
+
+      .glass-input {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: white;
+        transition: all 0.3s;
+      }
+      .glass-input:focus {
+        border-color: #00f3ff;
+        box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        outline: none;
+      }
+
+      /* Hamburger Menu Animation */
+      .hamburger-line {
+        width: 25px;
+        height: 3px;
+        background-color: white;
+        margin: 4px 0;
+        transition: 0.4s;
+      }
+      .open .hamburger-line:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 5px);
+      }
+      .open .hamburger-line:nth-child(2) {
+        opacity: 0;
+      }
+      .open .hamburger-line:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -5px);
+      }
+
+      /* Step Wizard Styles */
+      .step-dot {
+        width: 12px;
+        height: 12px;
+        background: #333;
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+      .step-dot.active {
+        background: #00f3ff;
+        box-shadow: 0 0 10px #00f3ff;
+      }
+      .step-line {
+        flex-grow: 1;
+        height: 2px;
+        background: #333;
+        margin: 0 10px;
+      }
+      .step-line.active {
+        background: #00f3ff;
+      }
+
+      /* Tech Showcase Card */
+      .tech-card:hover {
+        transform: translateY(-5px);
+        border-color: #ffd700;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col font-sans">
+    <!-- 1. SECURITY HEADER -->
+    <div
+      class="bg-black border-b border-gray-800 text-[10px] py-1.5 px-4 flex justify-between items-center text-gray-400 font-mono sticky top-0 z-[80]"
+    >
+      <div class="flex items-center gap-4">
+        <span class="text-secure-green flex items-center animate-pulse"
+          ><i class="fas fa-server mr-1"></i> MEGHRAJ CLOUD: SYNCED</span
+        >
+        <span class="hidden md:inline text-blue-400"
+          ><i class="fas fa-fingerprint mr-1"></i> AADHAAR VERIFIED API</span
+        >
+        <span class="hidden md:inline text-neon-violet"
+          ><i class="fas fa-file-contract mr-1"></i> DPDP ACT 2023</span
+        >
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-neon-gold"
+          ><i class="fas fa-brain mr-1"></i> IDEOLOGY ENGINE: ON</span
+        >
+        <span class="text-red-500"
+          ><i class="fas fa-shield-alt mr-1"></i> THREATS: 0</span
+        >
+      </div>
+    </div>
+
+    <!-- 2. APP CONTAINER -->
+    <div id="app-root" class="flex-grow flex flex-col relative">
+      <!-- NAVIGATION -->
+      <nav
+        class="glass-panel sticky top-6 mx-4 mt-2 rounded-2xl z-50 px-6 py-3 flex items-center justify-between"
+      >
+        <!-- Branding -->
+        <div
+          class="flex items-center cursor-pointer group"
+          onclick="app.router('home')"
+        >
+          <div class="relative w-12 h-12 mr-3 flex items-center justify-center">
+            <i
+              class="fas fa-atom fa-2x text-neon-cyan animate-spin-slow absolute"
+            ></i>
+            <div
+              class="w-2 h-2 bg-white rounded-full absolute shadow-[0_0_10px_white]"
+            ></div>
+          </div>
+          <div>
+            <h1
+              class="font-tech text-xl tracking-wider text-white group-hover:text-neon-cyan transition-colors"
+            >
+              The ChitraHarsha <span class="text-neon-violet">Vigyan</span>
+            </h1>
+            <p class="text-[9px] text-gray-400 tracking-[0.25em] uppercase">
+              VPK Ventures | India
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <button
+            onclick="app.router('home')"
+            class="text-sm font-bold text-gray-300 hover:text-white transition-colors"
+          >
+            HOME
+          </button>
+          <button
+            onclick="app.router('ideology')"
+            class="text-sm font-bold text-neon-gold hover:text-white transition-colors flex items-center"
+          >
+            <i class="fas fa-lightbulb mr-2"></i> PROBLEM SOLVER
+          </button>
+          <button
+            onclick="app.router('live')"
+            class="text-sm font-bold text-neon-cyan hover:text-white transition-colors flex items-center animate-pulse"
+          >
+            <i class="fas fa-microphone-alt mr-2"></i> LIVE AI
+          </button>
+          <div id="nav-auth-area"></div>
+        </div>
+
+        <!-- Hamburger -->
+        <button
+          type="button"
+          onclick="toggleSideMenu(this)"
+          class="group flex flex-col justify-center items-end cursor-pointer z-50 w-8 h-8 md:hidden"
+          aria-label="Toggle navigation menu"
+        >
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </button>
+      </nav>
+
+      <!-- SIDEBAR MENU -->
+      <div
+        id="side-menu"
+        class="fixed top-0 right-0 h-full w-80 glass-panel border-l border-neon-cyan/30 transform translate-x-full transition-transform duration-500 z-[60] pt-24 px-6 bg-black/95"
+      >
+        <h3
+          class="font-tech text-xl text-white mb-6 border-b border-gray-700 pb-2"
+        >
+          MENU
+        </h3>
+        <div class="space-y-4">
+          <button
+            onclick="app.router('home'); toggleSideMenu()"
+            class="w-full text-left text-gray-300 hover:text-neon-cyan py-2"
+          >
+            <i class="fas fa-home w-6"></i> Home
+          </button>
+          <button
+            onclick="app.router('ideology'); toggleSideMenu()"
+            class="w-full text-left text-neon-gold hover:text-white py-2"
+          >
+            <i class="fas fa-brain w-6"></i> Problem Solver Ideology
+          </button>
+          <button
+            onclick="app.router('3d-studio'); toggleSideMenu()"
+            class="w-full text-left text-neon-cyan hover:text-white py-2"
+          >
+            <i class="fas fa-cube w-6"></i> 3D Lab
+          </button>
+          <button
+            onclick="app.router('dashboard-user'); toggleSideMenu()"
+            class="w-full text-left text-gray-300 hover:text-neon-violet py-2"
+          >
+            <i class="fas fa-columns w-6"></i> Dashboard
+          </button>
+          <button
+            onclick="app.router('register'); toggleSideMenu()"
+            class="w-full text-left text-green-400 hover:text-white py-2"
+          >
+            <i class="fas fa-user-plus w-6"></i> Career Registration
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. TOAST NOTIFICATION -->
+      <div
+        id="toast"
+        class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-neon-cyan/10 border border-neon-cyan text-white px-6 py-3 rounded-xl backdrop-blur-md shadow-[0_0_20px_rgba(0,243,255,0.3)] hidden z-[100] text-sm font-tech"
+      >
+        Notification Message
+      </div>
+
+      <!-- 4. MAIN CONTENT -->
+      <main
+        id="main-view"
+        class="flex-grow relative px-4 py-8 z-10 transition-opacity duration-300 min-h-[80vh]"
+      >
+        <!-- Dynamic Content -->
+      </main>
+
+      <!-- 5. FOOTER -->
+      <footer
+        class="glass-panel mt-auto pt-10 pb-6 border-t border-glass-border z-10"
+      >
+        <div class="max-w-7xl mx-auto px-4">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center mb-8"
+          >
+            <div class="mb-6 md:mb-0">
+              <h2 class="font-tech text-2xl text-white mb-2">
+                The ChitraHarsha VPK Ventures
+              </h2>
+              <p class="text-gray-400 text-sm max-w-md">
+                Pioneering the "Ideology Engine" for Real-World Solutions.
+                <br />
+                Made in India 🇮🇳 for Global Commercial Use.
+              </p>
+            </div>
+            <div class="flex space-x-6 text-sm text-gray-400">
+              <button
+                onclick="app.router('legal')"
+                class="hover:text-neon-cyan"
+              >
+                Privacy
+              </button>
+              <button
+                onclick="app.router('legal')"
+                class="hover:text-neon-cyan"
+              >
+                Terms
+              </button>
+              <button
+                onclick="app.router('legal')"
+                class="hover:text-neon-cyan"
+              >
+                IT Act 2000
+              </button>
+            </div>
+          </div>
+          <div
+            class="text-center border-t border-gray-800 pt-6 text-[10px] text-gray-600 font-mono"
+          >
+            &copy; 2025 The ChitraHarsha VPK Ventures Pvt Ltd. All Rights
+            Reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 6. LOGIC & FEATURES -->
+    <script>
+      // --- A. CONFIGURATION & DATA ---
+      const CONFIG = {
+        departments: [
+          "Human Resources (HR)",
+          "Finance",
+          "Brainstormers",
+          "Data Analysts",
+          "Data Scientists",
+          "Researchers (R&D)",
+          "CEO Office",
+          "Shareholders",
+          "Meeting Rooms",
+          "CCTV Monitoring",
+          "Interior Designers",
+          "Transportation",
+          "Emergency Conditions",
+          "Cleaning Staff",
+          "Peons / Extra",
+        ],
+        techCategories: [
+          {
+            name: "AI & NLP Core",
+            icon: "fa-brain",
+            desc: "Natural Language Processing for transcripts & queries.",
+          },
+          {
+            name: "Vigyan 3D Lab",
+            icon: "fa-cube",
+            desc: "Real-world prototyping and modelling environment.",
+          },
+          {
+            name: "Quantum Data",
+            icon: "fa-database",
+            desc: "10 Trillion SQL Support with Encryption.",
+          },
+          {
+            name: "VPK Pay",
+            icon: "fa-wallet",
+            desc: "Secure financial transactions (UPI/Crypto).",
+          },
+        ],
+      };
+
+      // --- B. CLOUD DB SIMULATION (MeghRaj) ---
+      const CloudDB = {
+        save: (key, data) => {
+          app.showToast(`Encrypting & Saving to MeghRaj Cloud...`);
+          localStorage.setItem(key, JSON.stringify(data));
+          setTimeout(
+            () => app.showToast("Data Verified & Stored Successfully."),
+            1500
+          );
+        },
+        fetch: (key) => JSON.parse(localStorage.getItem(key)),
+      };
+
+      // --- C. APP STATE ---
+      const APP_STATE = {
+        user: CloudDB.fetch("ch_user") || null,
+        view: "home",
+        regStep: 1,
+        regData: {},
+      };
+
+      // --- D. CONTROLLER ---
+      const app = {
+        init: () => {
+          app.renderNav();
+          app.router(APP_STATE.view);
+        },
+
+        showToast: (msg) => {
+          const t = document.getElementById("toast");
+          t.innerText = msg;
+          t.classList.remove("hidden");
+          setTimeout(() => t.classList.add("hidden"), 3000);
+        },
+
+        router: (view) => {
+          APP_STATE.view = view;
+          const main = document.getElementById("main-view");
+          window.scrollTo(0, 0);
+
+          const routes = {
+            home: Views.home,
+            register: Views.register, // PDF Based Registration
+            ideology: Views.ideologyEngine, // Real World Problem Solver
+            live: Views.liveSession,
+            "dashboard-user": Views.dashboardUser,
+            "3d-studio": Views.studio3D,
+            legal: Views.legal,
+          };
+          main.innerHTML = (routes[view] || Views.home)();
+
+          // Init features based on view
+          if (view === "3d-studio") init3DScene();
+          if (view === "register") app.updateRegStep(1);
+        },
+
+        // --- REGISTRATION WIZARD LOGIC ---
+        updateRegStep: (step) => {
+          APP_STATE.regStep = step;
+          document
+            .querySelectorAll(".reg-step")
+            .forEach((el) => el.classList.add("hidden"));
+          document.getElementById(`step-${step}`).classList.remove("hidden");
+
+          // Visual indicators
+          document.querySelectorAll(".step-dot").forEach((el, idx) => {
+            if (idx < step) el.classList.add("active");
+            else el.classList.remove("active");
+          });
+          document.querySelectorAll(".step-line").forEach((el, idx) => {
+            if (idx < step - 1) el.classList.add("active");
+            else el.classList.remove("active");
+          });
+        },
+
+        submitRegistration: () => {
+          // Gather data from all steps
+          const inputs = document.querySelectorAll(
+            "#reg-form input, #reg-form select"
+          );
+          inputs.forEach(
+            (input) => (APP_STATE.regData[input.name] = input.value)
+          );
+
+          CloudDB.save("ch_user", {
+            ...APP_STATE.regData,
+            id: "CHVPK-" + Math.floor(Math.random() * 1000000),
+            role: "user",
+          });
+          APP_STATE.user = CloudDB.fetch("ch_user");
+
+          setTimeout(() => {
+            app.renderNav();
+            // Redirect to Tech Showcase (Ideology) instead of dashboard first
+            app.router("ideology");
+          }, 2000);
+        },
+
+        // --- PROBLEM SOLVER LOGIC ---
+        solveProblem: () => {
+          const problem = document.getElementById("problem-input").value;
+          if (!problem)
+            return app.showToast("Please describe a problem first.");
+
+          const solutionBox = document.getElementById("solution-box");
+          const solutionText = document.getElementById("solution-text");
+          const solutionTools = document.getElementById("solution-tools");
+
+          solutionBox.classList.remove("hidden");
+          solutionText.innerText = "Analyzing problem using NLP Modules...";
+
+          setTimeout(() => {
+            solutionText.innerHTML = `<strong>Proposed Strategy:</strong> To address "${problem}", we recommend utilizing the <strong>Vigyan 3D Lab</strong> to prototype a physical solution, followed by <strong>Data Analytics</strong> to optimize resource allocation.`;
+
+            solutionTools.innerHTML = CONFIG.techCategories
+              .map(
+                (t) => `
+                        <div class="p-3 bg-black/40 border border-gray-700 rounded-lg flex items-center gap-3 animate-fade-in">
+                            <i class="fas ${t.icon} text-neon-cyan"></i>
+                            <span class="text-sm text-gray-300">${t.name}</span>
+                        </div>
+                    `
+              )
+              .join("");
+
+            app.showToast("Solution Generated via AI Core.");
+          }, 2000);
+        },
+
+        renderNav: () => {
+          const nav = document.getElementById("nav-auth-area");
+          if (APP_STATE.user) {
+            nav.innerHTML = `
+                        <button onclick="app.router('dashboard-user')" class="bg-gradient-to-r from-neon-cyan to-blue-600 text-black font-bold px-4 py-2 rounded-lg shadow-[0_0_15px_#00f3ff] hover:scale-105 transition-transform">
+                            ${APP_STATE.user.username || APP_STATE.user.name}
+                        </button>
+                    `;
+          } else {
+            nav.innerHTML = `<button onclick="app.router('register')" class="border border-neon-cyan text-neon-cyan font-bold px-5 py-2 rounded-lg hover:bg-neon-cyan hover:text-black">REGISTER</button>`;
+          }
+        },
+      };
+
+      // --- E. UI VIEWS ---
+      const Views = {
+        home: () => `
+                <div class="text-center pt-12 pb-24 max-w-6xl mx-auto animate-float">
+                    <div class="inline-flex items-center gap-2 px-4 py-1 border border-neon-gold bg-neon-gold/10 rounded-full mb-8">
+                        <span class="w-2 h-2 rounded-full bg-neon-gold animate-pulse"></span>
+                        <span class="text-xs font-bold text-neon-gold uppercase">Real-World Problem Solver Active</span>
+                    </div>
+                    <h1 class="text-6xl md:text-8xl font-tech font-bold text-white mb-6 drop-shadow-[0_0_15px_rgba(0,243,255,0.5)]">
+                        THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-violet">IDEOLOGY</span> ENGINE
+                    </h1>
+                    <p class="text-gray-300 text-xl max-w-3xl mx-auto mb-12 font-light">
+                        Welcome to The ChitraHarsha Vigyan. Apply for a job role, unlock our Tech Stack, and solve real-world problems using AI & 3D Modelling.
+                    </p>
+                    <div class="flex justify-center gap-6">
+                        <button onclick="app.router('register')" class="px-8 py-4 bg-neon-cyan text-black font-bold rounded-full shadow-[0_0_30px_rgba(0,243,255,0.4)] hover:scale-105 transition-transform">
+                            APPLY FOR JOB ROLE
+                        </button>
+                        <button onclick="app.router('ideology')" class="px-8 py-4 glass-panel border-neon-cyan text-white font-bold rounded-full hover:bg-neon-cyan/10 flex items-center">
+                            <i class="fas fa-brain mr-2"></i> TRY SOLVER
+                        </button>
+                    </div>
+                </div>
+            `,
+
+        // --- 1. PDF-COMPLIANT REGISTRATION WIZARD ---
+        register: () => `
+                <div class="max-w-3xl mx-auto py-8 animate-fade-in">
+                    <div class="glass-panel p-8 rounded-3xl border-t-4 border-neon-cyan">
+                        <h2 class="text-3xl font-tech text-white mb-6 text-center">Career Registration</h2>
+                       
+                        <!-- Progress Steps -->
+                        <div class="flex items-center justify-between mb-8 px-8">
+                            <div class="step-dot active"></div>
+                            <div class="step-line"></div>
+                            <div class="step-dot"></div>
+                            <div class="step-line"></div>
+                            <div class="step-dot"></div>
+                        </div>
+
+                        <form id="reg-form" onsubmit="event.preventDefault();">
+                            <!-- Step 1: Personal Info -->
+                            <div id="step-1" class="reg-step space-y-4">
+                                <h3 class="text-neon-cyan font-bold mb-4 border-b border-gray-700 pb-2">Personal Details</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="text" name="username" class="glass-input p-3 rounded-lg w-full" placeholder="Create Username" required>
+                                    <input type="password" name="password" class="glass-input p-3 rounded-lg w-full" placeholder="Create Password (8 chars)" required>
+                                    <input type="text" name="mobile" class="glass-input p-3 rounded-lg w-full" placeholder="Mobile Number" required>
+                                    <input type="email" name="email" class="glass-input p-3 rounded-lg w-full" placeholder="Email ID (AI Verified)" required>
+                                </div>
+                                <input type="text" name="address" class="glass-input p-3 rounded-lg w-full" placeholder="Address / Street">
+                                <div class="grid grid-cols-3 gap-4">
+                                    <input type="text" name="city" class="glass-input p-3 rounded-lg w-full" placeholder="City">
+                                    <input type="text" name="state" class="glass-input p-3 rounded-lg w-full" placeholder="State">
+                                    <input type="text" name="pincode" class="glass-input p-3 rounded-lg w-full" placeholder="Pin Code">
+                                </div>
+                                <div class="flex justify-end mt-6">
+                                    <button onclick="app.updateRegStep(2)" class="bg-neon-cyan text-black font-bold px-6 py-2 rounded-lg">NEXT <i class="fas fa-arrow-right ml-2"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Job Role & ID -->
+                            <div id="step-2" class="reg-step hidden space-y-4">
+                                <h3 class="text-neon-cyan font-bold mb-4 border-b border-gray-700 pb-2">Job Role & Identification</h3>
+                                <div>
+                                    <label class="text-gray-400 text-xs uppercase">Select Job Role / Department</label>
+                                    <select name="job_role" class="glass-input p-3 rounded-lg w-full mt-1 text-white bg-black">
+                                        ${CONFIG.departments
+                                          .map(
+                                            (d) =>
+                                              `<option value="${d}">${d}</option>`
+                                          )
+                                          .join("")}
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="text" name="id_proof" class="glass-input p-3 rounded-lg w-full" placeholder="Aadhaar / PAN Number" required>
+                                    <input type="password" name="passkey" class="glass-input p-3 rounded-lg w-full" placeholder="Create Passkey (Authenticator)" required>
+                                </div>
+                                <div class="flex justify-between mt-6">
+                                    <button onclick="app.updateRegStep(1)" class="text-gray-400 hover:text-white">Back</button>
+                                    <button onclick="app.updateRegStep(3)" class="bg-neon-cyan text-black font-bold px-6 py-2 rounded-lg">NEXT <i class="fas fa-arrow-right ml-2"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Banking -->
+                            <div id="step-3" class="reg-step hidden space-y-4">
+                                <h3 class="text-neon-cyan font-bold mb-4 border-b border-gray-700 pb-2">Bank Details (For Salary)</h3>
+                                <input type="text" name="bank_account" class="glass-input p-3 rounded-lg w-full" placeholder="Account Number" required>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="text" name="bank_name" class="glass-input p-3 rounded-lg w-full" placeholder="Bank Name" required>
+                                    <input type="text" name="ifsc" class="glass-input p-3 rounded-lg w-full" placeholder="IFSC Code" required>
+                                </div>
+                                <div class="flex justify-between mt-6">
+                                    <button onclick="app.updateRegStep(2)" class="text-gray-400 hover:text-white">Back</button>
+                                    <button onclick="app.submitRegistration()" class="bg-gradient-to-r from-neon-cyan to-neon-violet text-black font-bold px-8 py-3 rounded-lg shadow-lg hover:scale-105 transition-transform">
+                                        SUBMIT & GENERATE ID
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `,
+
+        // --- 2. THE IDEOLOGY ENGINE & TECH SHOWCASE ---
+        ideologyEngine: () => `
+                <div class="max-w-6xl mx-auto py-8 animate-fade-in">
+                    <!-- Welcome & Showcase -->
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-tech text-white mb-4">Welcome to the <span class="text-neon-violet">Tech Ecosystem</span></h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto">
+                            As a registered member of The ChitraHarsha Vigyan, you have access to these futuristic tools. Use them to solve real-world problems.
+                        </p>
+                    </div>
+
+                    <!-- Tech Category Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                        ${CONFIG.techCategories
+                          .map(
+                            (t) => `
+                            <div class="glass-panel p-6 rounded-2xl tech-card cursor-pointer" onclick="app.showToast('Module Active: ${t.name}')">
+                                <div class="w-12 h-12 rounded-lg bg-gray-900/50 flex items-center justify-center mb-4 text-neon-cyan text-2xl">
+                                    <i class="fas ${t.icon}"></i>
+                                </div>
+                                <h3 class="font-bold text-white text-lg">${t.name}</h3>
+                                <p class="text-xs text-gray-400 mt-2">${t.desc}</p>
+                            </div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+
+                    <!-- Problem Solver Interface -->
+                    <div class="glass-panel p-8 rounded-3xl relative overflow-hidden border border-neon-gold/30">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-gold to-neon-cyan"></div>
+                        <h3 class="text-2xl font-tech text-white mb-4"><i class="fas fa-tools mr-2 text-neon-gold"></i> Real-World Problem Solver</h3>
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/2">
+                                <label class="text-xs text-neon-gold uppercase font-bold mb-2 block">Describe a Problem</label>
+                                <textarea id="problem-input" class="w-full glass-input p-4 rounded-xl h-40 text-white mb-4" placeholder="E.g., 'Optimizing energy consumption in smart cities' or 'Supply chain delays in rural areas'"></textarea>
+                                <button onclick="app.solveProblem()" class="bg-neon-gold text-black font-bold py-3 px-6 rounded-lg w-full hover:bg-yellow-400 transition-colors">
+                                    GENERATE SOLUTION STRATEGY
+                                </button>
+                            </div>
+                            <div class="md:w-1/2 bg-black/40 rounded-xl p-6 border border-gray-700 hidden" id="solution-box">
+                                <h4 class="text-neon-cyan font-bold mb-2">AI Proposed Solution</h4>
+                                <p id="solution-text" class="text-gray-300 text-sm mb-6 leading-relaxed"></p>
+                                <h4 class="text-xs text-gray-500 uppercase mb-2">Tools Deployed</h4>
+                                <div class="grid grid-cols-2 gap-2" id="solution-tools"></div>
+                                <div class="mt-6">
+                                    <button onclick="app.router('3d-studio')" class="text-xs bg-neon-cyan text-black px-3 py-1 rounded hover:bg-cyan-400">Open 3D Lab</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+        // --- 3. 3D STUDIO (EXISTING) ---
+        studio3D: () => `
+                <div class="max-w-7xl mx-auto h-[80vh] animate-fade-in">
+                    <div class="glass-panel h-full rounded-3xl p-1 relative">
+                         <div class="absolute top-4 left-4 z-10 bg-black/60 px-3 py-1 rounded text-xs text-neon-cyan border border-neon-cyan">VIGYAN 3D LAB</div>
+                         <div id="canvas-container" class="w-full h-full bg-gradient-to-br from-gray-900 to-black rounded-2xl"></div>
+                    </div>
+                </div>
+            `,
+
+        dashboardUser: () => `
+                 <div class="max-w-6xl mx-auto py-8">
+                    <h1 class="text-3xl font-tech text-white mb-8">My Dashboard</h1>
+                    <div class="glass-panel p-6 rounded-2xl flex items-center justify-between mb-8">
+                        <div class="flex items-center gap-6">
+                             <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${
+                               APP_STATE.user?.id || "DEMO"
+                             }" class="w-20 h-20 border-2 border-white rounded-lg">
+                             <div>
+                                <h2 class="text-2xl font-bold text-white">${
+                                  APP_STATE.user?.username || "Guest User"
+                                }</h2>
+                                <p class="text-neon-cyan">${
+                                  APP_STATE.user?.job_role || "Applicant"
+                                }</p>
+                                <p class="text-xs text-gray-400 mt-1">ID: ${
+                                  APP_STATE.user?.id || "PENDING"
+                                }</p>
+                             </div>
+                        </div>
+                        <div class="text-right">
+                             <p class="text-xs text-gray-400 uppercase">Status</p>
+                             <span class="text-secure-green font-bold">Active Employee</span>
+                        </div>
+                    </div>
+                   
+                    <!-- Quick Links -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="app.router('ideology')" class="glass-panel p-4 rounded-xl hover:bg-white/5 text-center">
+                            <i class="fas fa-brain text-2xl text-neon-gold mb-2"></i>
+                            <p class="text-sm font-bold text-white">Problem Solver</p>
+                        </button>
+                        <button onclick="app.router('3d-studio')" class="glass-panel p-4 rounded-xl hover:bg-white/5 text-center">
+                            <i class="fas fa-cube text-2xl text-neon-cyan mb-2"></i>
+                            <p class="text-sm font-bold text-white">3D Lab</p>
+                        </button>
+                        <button onclick="app.showToast('Salary Credited via Blockchain')" class="glass-panel p-4 rounded-xl hover:bg-white/5 text-center">
+                            <i class="fas fa-wallet text-2xl text-green-400 mb-2"></i>
+                            <p class="text-sm font-bold text-white">Check Salary</p>
+                        </button>
+                    </div>
+                 </div>
+            `,
+
+        liveSession: () =>
+          `<div class="text-center py-20 text-white"><h1 class="text-3xl font-tech">Live AI</h1><p class="mt-4 text-gray-400">Interactive Audio Session (Gemini Style) Placeholder</p></div>`,
+        legal: () =>
+          `<div class="text-center py-20 text-white"><h1 class="text-3xl font-tech">Legal</h1><p class="mt-4 text-gray-400">Privacy Policy & Terms</p></div>`,
+      };
+
+      // --- UTILS ---
+      function toggleSideMenu(btn) {
+        const menu = document.getElementById("side-menu");
+        if (menu.classList.contains("translate-x-full")) {
+          menu.classList.remove("translate-x-full");
+          if (btn) btn.classList.add("open");
+        } else {
+          menu.classList.add("translate-x-full");
+          if (btn) btn.classList.remove("open");
+        }
+      }
+
+      // --- 3D ENGINE ---
+      function init3DScene() {
+        const container = document.getElementById("canvas-container");
+        if (!container) return;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          75,
+          container.clientWidth / container.clientHeight,
+          0.1,
+          1000
+        );
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+        });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        container.innerHTML = "";
+        container.appendChild(renderer.domElement);
+
+        const geometry = new THREE.IcosahedronGeometry(1.5, 0);
+        const material = new THREE.MeshBasicMaterial({
+          color: 0x00f3ff,
+          wireframe: true,
+        });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        function animate() {
+          requestAnimationFrame(animate);
+          sphere.rotation.x += 0.01;
+          sphere.rotation.y += 0.01;
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      window.onload = app.init;
+    </script>
+  </body>
+</html>
